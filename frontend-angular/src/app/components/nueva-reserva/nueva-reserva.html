@@ -1,0 +1,247 @@
+<app-header [cliente]="cliente"></app-header>
+<section class="banner-reserva"></section>
+
+<div class="reserva-container">
+
+  <!-- ============================
+       CONTENEDOR PRINCIPAL: CALENDARIO + INFO
+  ============================ -->
+  <div class="contenedor-principal">
+    
+    <!-- COLUMNA IZQUIERDA: CALENDARIO -->
+    <div class="columna-calendario">
+      
+      <!-- ============================
+           CONTENEDOR ÚNICO PARA TODO
+      ============================ -->
+      <div class="calendario-contenedor-unico">
+        
+        <!-- HEADER DE CANCHA -->
+        <div class="cancha-header" *ngIf="cancha">
+          <div class="cancha-info">
+            <div class="cancha-titulo">{{ cancha.nombre }}</div>
+            <div class="cancha-tipo">{{ cancha.tipo }}</div>
+          </div>
+          <div class="cancha-precio">
+            <div class="precio-card">
+              <div class="precio-label">Día (6am-6pm)</div>
+              <div class="precio-valor">S/ {{ cancha.precioDia || 0 }}</div>
+            </div>
+            <div class="precio-card">
+              <div class="precio-label">Noche (6pm-11pm)</div>
+              <div class="precio-valor">S/ {{ cancha.precioNoche || 0 }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TÍTULO "ESCOGE TU HORARIO" CON MES Y NAVEGACIÓN -->
+        <div class="horario-navegacion-container">
+          <div class="horario-izquierda">
+            <h2 class="horario-titulo">Escoge tu horario:</h2>
+          </div>
+          
+          <div class="horario-derecha">
+            <span class="horario-mes">{{ obtenerMesActual() }}</span>
+            <div class="semana-header">
+              <button (click)="cambiarSemana(-1)">◄</button>
+              <h3>{{ obtenerRangoSemana() }}</h3>
+              <button (click)="cambiarSemana(1)">►</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CALENDARIO SEMANAL -->
+        <div class="calendario-semanal">
+
+          <!-- CABECERA DE DÍAS -->
+          <div class="cal-header">
+            <div class="dia-titulo horario-col">HORARIO</div>
+
+            <div class="dia-titulo" *ngFor="let d of diasSemana">
+              <strong>{{ d.nombre }}</strong><br>
+              <span class="fecha">{{ d.fechaStr }}</span>
+            </div>
+          </div>
+
+          <!-- FILAS POR HORA -->
+          <div class="cal-fila" *ngFor="let slot of horarios">
+
+            <!-- Hora a la izquierda con formato AM/PM -->
+            <div class="cal-hora">
+              {{ formatearHora(slot.inicio) }} - {{ formatearHora(slot.fin) }}
+            </div>
+
+            <!-- Celdas por día -->
+            <div class="cal-slot"
+                *ngFor="let d of diasSemana"
+                (click)="onCeldaClick(d.fechaStr, slot)"
+                [class.ocupado]="estaOcupado(d.fechaStr, slot.inicio)"
+                [class.pasado]="esDiaPasado(d.fechaStr)"
+                [class.seleccionado]="esCeldaSeleccionada(d.fechaStr, slot)">
+
+              <span *ngIf="estaOcupado(d.fechaStr, slot.inicio)" class="ocupado-text">Ocupado</span>
+
+            </div>
+
+          </div>
+
+        </div>
+        
+      </div>
+      <!-- FIN CONTENEDOR ÚNICO -->
+
+      <!-- LEYENDA DE COLORES -->
+      <div class="leyenda-calendario">
+        <div class="leyenda-item">
+          <div class="leyenda-color disponible"></div>
+          <span>Disponible</span>
+        </div>
+        <div class="leyenda-item">
+          <div class="leyenda-color ocupado"></div>
+          <span>Ocupado</span>
+        </div>
+        <div class="leyenda-item">
+          <div class="leyenda-color seleccionado"></div>
+          <span>Seleccionado</span>
+        </div>
+        <div class="leyenda-item">
+          <div class="leyenda-color pasado"></div>
+          <span>No disponible</span>
+        </div>
+      </div>
+
+      <!-- ACCIONES -->
+      <div class="acciones">
+        <button class="btn volver" (click)="volverMenu()">⬅ Volver</button>
+        <button class="btn reservar" (click)="registrarReserva()">💳 Reservar & Pagar</button>
+      </div>
+
+      <!-- MENSAJE -->
+      <p class="msg" [class.error]="tipoMensaje === 'error'" [class.exito]="tipoMensaje === 'success'">
+        {{ mensaje }}
+      </p>
+      
+    </div>
+    <!-- FIN COLUMNA IZQUIERDA -->
+
+    <!-- ============================
+         COLUMNA DERECHA: INFO CANCHA EN UN SOLO CONTENEDOR
+    ============================ -->
+    <div class="columna-info" *ngIf="cancha">
+      
+      <!-- CONTENEDOR ÚNICO PARA TODA LA INFORMACIÓN -->
+      <div class="info-contenedor-unico">
+        
+        <!-- TÍTULO PRINCIPAL -->
+        <h3 class="info-titulo-principal">Información de la cancha</h3>
+        
+        <!-- GALERÍA DE IMÁGENES -->
+        <div class="galeria-seccion">
+          <div class="galeria-grid">
+            <div class="galeria-item">
+              <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop" alt="Cancha">
+            </div>
+            <div class="galeria-item">
+              <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?w=400&h=300&fit=crop" alt="Cancha">
+            </div>
+            <div class="galeria-item">
+              <img src="https://images.unsplash.com/photo-1589487391730-58f20eb2c308?w=400&h=300&fit=crop" alt="Cancha">
+            </div>
+          </div>
+        </div>
+
+        <!-- SERVICIOS DISPONIBLES -->
+        <div class="info-seccion primera-seccion">
+          <h3 class="info-subtitulo">Servicios disponibles</h3>
+          <div class="info-contenido">
+            <div class="servicios">
+              <div class="servicio-item">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>Iluminación artificial</span>
+              </div>
+              <div class="servicio-item">
+                <i class="fa-solid fa-restroom"></i>
+                <span>Baños y vestuarios</span>
+              </div>
+              <div class="servicio-item">
+                <i class="fa-solid fa-square-parking"></i>
+                <span>Estacionamiento gratuito</span>
+              </div>
+              <div class="servicio-item">
+                <i class="fa-solid fa-store"></i>
+                <span>Cafetería</span>
+              </div>
+              <div class="servicio-item">
+                <i class="fa-solid fa-wifi"></i>
+                <span>WiFi gratis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UBICACIÓN -->
+        <div class="info-seccion">
+          <h3 class="info-subtitulo">
+            <span class="subtitulo-icono verde"></span>
+            Ubicación
+          </h3>
+          <div class="info-contenido">
+            <p class="ubicacion-direccion">
+              <strong>{{ cancha.direccion || 'Av. Aviación 5183, Santiago de Surco' }}</strong>
+            </p>
+            <p class="ubicacion-referencia">
+              Referencia: Óvalo Higuereta (cruce de Av. Benavides, Aviación, Tomás Marsano y Paseo de la Castellana)
+            </p>
+            <div class="mapa-placeholder" style="position: relative; cursor: pointer;" 
+                 onclick="window.open('https://maps.app.goo.gl/GKN9uWVHy1NBZH777', '_blank')">
+              <iframe 
+                src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=Jr.+Preciados+127,+Ovalo+Higuereta,+Santiago+de+Surco,+Lima,+Peru&zoom=16" 
+                width="100%" 
+                height="180" 
+                style="border:0; border-radius: 8px; pointer-events: none;" 
+                allowfullscreen="" 
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTACTO -->
+        <div class="info-seccion">
+          <h3 class="info-subtitulo">
+            <span class="subtitulo-icono verde">📞</span>
+            Contacto
+          </h3>
+          <div class="info-contenido">
+            <div class="contacto-item">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <strong>Teléfono</strong>
+                <p>{{ cancha.telefono || '+51 987 654 321' }}</p>
+              </div>
+            </div>
+            <div class="contacto-item">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <strong>Email</strong>
+                <p>{{ cancha.email || 'info@soccerplex.com' }}</p>
+              </div>
+            </div>
+            <div class="contacto-item">
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <strong>Horario de atención</strong>
+                <p>Lunes a Domingo: 6:00 AM - 11:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,431 @@
+/* ========== OVERLAY Y MODAL ========== */
+.perfil-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+  overflow: hidden;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========== CONTENEDOR DEL MODAL ========== */
+.perfil-container {
+  position: relative;
+  max-width: 550px;
+  width: 90%;
+  overflow: hidden;
+  margin: 0;
+  padding: 30px;
+  background: linear-gradient(135deg, #f0f9f4 0%, #e8f5e9 100%);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  font-family: 'Poppins', sans-serif;
+  animation: slideIn 0.3s ease;
+  z-index: 10000;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.perfil-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(46, 125, 50, 0.05) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========== BOTÓN CERRAR (X) ========== */
+.btn-cerrar {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #666;
+  cursor: pointer;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  z-index: 10001;
+}
+
+.btn-cerrar:hover {
+  background: #f44336;
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* ========== TÍTULO ========== */
+.perfil-container h2 {
+  color: #1b5e20;
+  margin-bottom: 10px;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.perfil-container h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #2e7d32, #66bb6a);
+  margin: 10px auto 20px;
+  border-radius: 2px;
+}
+
+/* ========== FORMULARIO ========== */
+.perfil-form {
+  position: relative;
+  z-index: 1;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.perfil-form label {
+  display: block;
+  text-align: left;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #1b5e20;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.perfil-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #c8e6c9;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+.perfil-form input:focus {
+  border-color: #43a047;
+  box-shadow: 0 0 0 4px rgba(67, 160, 71, 0.1);
+  transform: translateY(-2px);
+}
+
+.perfil-form input:disabled {
+  background-color: #f5f5f5;
+  color: #757575;
+  cursor: not-allowed;
+  border-color: #e0e0e0;
+}
+
+.perfil-form input.input-disabled {
+  background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%);
+  border: 2px solid #e0e0e0;
+  color: #616161;
+  position: relative;
+}
+
+.lock-icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9e9e9e;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.disabled-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.disabled-label::after {
+  content: '🔒';
+  font-size: 11px;
+}
+
+/* ========== MENSAJES DE ERROR ========== */
+.mensaje-error {
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 5px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  animation: shake 0.3s ease;
+}
+
+.mensaje-error::before {
+  content: '⚠️';
+  font-size: 13px;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* ========== BOTONES ========== */
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.btn-guardar {
+  background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  flex: 1;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-guardar::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-guardar:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-guardar:disabled {
+  background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-guardar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+}
+
+.btn-guardar:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-regresar {
+  background-color: transparent;
+  border: 2px solid #2e7d32;
+  color: #2e7d32;
+  padding: 12px 25px;
+  border-radius: 12px;
+  cursor: pointer;
+  flex: 1;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-regresar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+.btn-regresar:hover::before {
+  left: 0;
+}
+
+.btn-regresar:hover {
+  color: white;
+  border-color: #43a047;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+}
+
+/* ========== TOAST MENSAJES ========== */
+.toast-exito {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #43a047 0%, #66bb6a 100%);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+  animation: slideInRight 0.5s ease, fadeOutRight 0.5s ease 2.5s forwards;
+  box-shadow: 0 4px 20px rgba(67, 160, 71, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  z-index: 10002;
+}
+
+.toast-exito::before {
+  content: '✓';
+  font-size: 20px;
+  font-weight: bold;
+  background-color: white;
+  color: #43a047;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toast-error {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #d32f2f 0%, #e57373 100%);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+  animation: slideInRight 0.5s ease, fadeOutRight 0.5s ease 2.5s forwards;
+  box-shadow: 0 4px 20px rgba(211, 47, 47, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  z-index: 10002;
+}
+
+.toast-error::before {
+  content: '✕';
+  font-size: 20px;
+  font-weight: bold;
+  background-color: white;
+  color: #d32f2f;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(400px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeOutRight {
+  to {
+    opacity: 0;
+    transform: translateX(400px);
+  }
+}
+
+/* ========== LOADING Y ERROR ========== */
+.loading {
+  display: none;
+}
+
+.error {
+  display: none;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 600px) {
+  .perfil-container {
+    width: 95%;
+    padding: 25px 20px;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .perfil-container h2 {
+    font-size: 24px;
+  }
+
+  .toast-exito,
+  .toast-error {
+    right: 10px;
+    left: 10px;
+    width: auto;
+  }
+}

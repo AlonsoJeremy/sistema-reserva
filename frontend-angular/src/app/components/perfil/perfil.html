@@ -1,0 +1,67 @@
+<!-- Este componente se usa como modal dentro del header -->
+<div *ngIf="mostrarModal" class="perfil-overlay" (click)="cerrarModal()">
+  <div class="perfil-container" (click)="$event.stopPropagation()">
+    
+    <!-- Botón de cerrar (X) -->
+    <button type="button" class="btn-cerrar" (click)="cerrarModal()">✕</button>
+    
+    <h2><span class="icono-titulo">👤</span> Mi Perfil</h2>
+
+    <form (ngSubmit)="guardar()" class="perfil-form" #perfilForm="ngForm">
+
+      <div class="form-group">
+        <label>Nombre</label>
+        <div class="input-wrapper">
+          <input type="text" [(ngModel)]="cliente.nombre" name="nombre" required minlength="3" #nombre="ngModel">
+        </div>
+        <div *ngIf="nombre.invalid && nombre.touched" class="mensaje-error">
+          Nombre es obligatorio y debe tener al menos 3 caracteres
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Correo Electrónico</label>
+        <div class="input-wrapper">
+          <input type="email" [(ngModel)]="cliente.correo" name="correo" class="input-disabled" readonly>
+          <span class="lock-icon">🔒</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Teléfono</label>
+        <div class="input-wrapper">
+          <input type="text" [(ngModel)]="cliente.telefono" name="telefono" required maxlength="9" pattern="[0-9]{9}" #telefono="ngModel">
+        </div>
+        <div *ngIf="telefono.invalid && telefono.touched" class="mensaje-error">
+          Teléfono inválido (9 dígitos)
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Documento (DNI)</label>
+        <div class="input-wrapper">
+          <input type="text" [(ngModel)]="cliente.documento" name="documento" class="input-disabled" readonly>
+          <span class="lock-icon">🔒</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Usuario</label>
+        <div class="input-wrapper">
+          <input type="text" [(ngModel)]="cliente.username" name="username" class="input-disabled" readonly>
+          <span class="lock-icon">🔒</span>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="submit" class="btn-guardar" [disabled]="perfilForm.invalid">Guardar Cambios</button>
+        <button type="button" class="btn-regresar" (click)="cerrarModal()">Cancelar</button>
+      </div>
+
+      <!-- Mensaje flotante -->
+      <div *ngIf="mensajeExito" class="toast-exito">{{ mensajeExito }}</div>
+      <div *ngIf="mensajeError" class="toast-error">{{ mensajeError }}</div>
+
+    </form>
+  </div>
+</div>

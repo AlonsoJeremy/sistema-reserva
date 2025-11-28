@@ -1,0 +1,68 @@
+<div class="container-hero">
+  <div class="container hero">
+    <!-- Soporte al cliente -->
+    <div class="customer-support">
+      <i class="fa-solid fa-headset"></i>
+      <div class="content-customer-support">
+        <span class="text">Soporte al cliente</span>
+        <span class="number">+51 987 654 321</span>
+      </div>
+    </div>
+
+    <!-- Logo -->
+    <div class="container-logo">
+      <i class="fa-solid fa-futbol"></i>
+      <h1 class="logo">SOCCERPLEX</h1>
+    </div>
+
+      <!-- Usuario y logout -->
+    <div class="container-user">
+
+      <!-- 👤 Ir al perfil -->
+      <i class="fa-solid fa-user icon-user" (click)="irAlPerfil()"></i>
+
+      <!-- 📘 Mis Reservas -->
+      <i class="fa-solid fa-calendar-check icon-reservas" (click)="irAMisReservas()"></i>
+
+      <!-- Nombre del cliente -->
+      <div class="content-log-out">
+        <span class="text">{{ cliente?.username || 'Mi Perfil' }}</span>
+      </div>
+
+      <!-- 🚪 Cerrar sesión -->
+      <i class="fa-solid fa-right-from-bracket icon-logout" (click)="logout()"></i>
+
+    </div>
+
+  </div>
+</div>
+
+<div class="container-navbar">
+  <nav class="navbar container">
+    <i class="fa-solid fa-bars"></i>
+    <ul class="menu">
+      <!-- INICIO: Navega a la ruta principal -->
+      <li><a routerLink="/">Inicio</a></li>
+
+      <!-- QUIÉNES SOMOS: Hace scroll a esa sección -->
+      <li><a (click)="scrollToSection('quienes-somos')">¿Quiénes somos?</a></li>
+
+      <!-- CÓMO RESERVAR: Hace scroll a esa sección -->
+      <li><a (click)="scrollToSection('como-reservar')">¿Cómo reservar?</a></li>
+
+      <!-- NUESTRAS CANCHAS: Hace scroll a esa sección -->
+      <li><a (click)="scrollToSection('nuestras-canchas')">Nuestras canchas</a></li>
+
+      <!-- CONTACTO: Hace scroll a esa sección -->
+      <li><a (click)="scrollToSection('contacto')">Contacto</a></li>
+    </ul>
+  </nav>
+</div>
+
+<section class="banner"></section>
+
+<!-- 🔥 MODAL DE PERFIL: Se abre cuando haces clic en el icono de usuario -->
+<app-perfil #perfilModal></app-perfil>
+
+<!-- ✅ AGREGAR ESTA LÍNEA: MODAL DE MIS RESERVAS -->
+<app-mis-reservas #reservasModal></app-mis-reservas>

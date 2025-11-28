@@ -1,0 +1,32 @@
+package com.soccerplex.rest.domain.dtos;
+
+import com.soccerplex.rest.domain.model.Reserva;
+import lombok.Data;
+
+@Data
+public class ReservaAdminResponse {
+
+    private Long id;
+    private String fecha;
+    private String horaInicio;
+    private String horaFin;
+    private String estado;
+    private String canchaNombre;
+    private String clienteNombre;
+
+    public static ReservaAdminResponse fromDomain(
+            Reserva r,
+            String canchaNombre,
+            String clienteNombre
+    ) {
+        ReservaAdminResponse res = new ReservaAdminResponse();
+        res.setId(r.getId());
+        res.setFecha(r.getFecha().toString());
+        res.setHoraInicio(r.getHoraInicio().toString());
+        res.setHoraFin(r.getHoraFin().toString());
+        res.setEstado(r.getEstado());
+        res.setCanchaNombre(canchaNombre);
+        res.setClienteNombre(clienteNombre);
+        return res;
+    }
+}

@@ -1,0 +1,68 @@
+<!-- Modal Overlay -->
+<div *ngIf="mostrarModal" class="reservas-overlay" (click)="cerrarModal()">
+  <div class="mis-reservas-container" (click)="$event.stopPropagation()">
+
+    <!-- Botón cerrar (X) -->
+    <button type="button" class="btn-cerrar" (click)="cerrarModal()">✕</button>
+
+    <h2 class="titulo">📘 Mis Reservas</h2>
+
+    <!-- Loading -->
+    <div *ngIf="cargando" class="loading">
+      <div class="spinner"></div>
+      Cargando reservas...
+    </div>
+
+    <!-- No reservas -->
+    <div *ngIf="!cargando && reservas.length === 0" class="empty">
+      ❗ No tienes reservas registradas.
+    </div>
+
+    <!-- Lista de reservas -->
+    <div class="lista" *ngIf="reservas.length > 0">
+
+      <div class="reserva-card" *ngFor="let r of reservas">
+
+        <h3 class="cancha">{{ r.canchaNombre }}</h3>
+
+        <div class="fila">
+          <span class="label">📅 Fecha:</span>
+          <span class="valor">{{ r.fecha }}</span>
+        </div>
+
+        <div class="fila">
+          <span class="label">⏰ Horario:</span>
+          <span class="valor">{{ r.horaInicio }} - {{ r.horaFin }}</span>
+        </div>
+
+        <div class="fila">
+          <span class="label">📌 Estado:</span>
+
+          <span
+            class="estado"
+            [class.pagado]="r.estado === 'PAGADO'"
+            [class.pendiente]="r.estado === 'PENDIENTE_PAGO'"
+            [class.expirada]="r.estado === 'EXPIRADA'">
+            {{ r.estado }}
+          </span>
+        </div>
+
+        <!-- Botón para continuar pago -->
+        <button
+          *ngIf="r.estado === 'PENDIENTE_PAGO'"
+          class="btn-pagar"
+          (click)="continuarPago(r)">
+          💳 Continuar pago
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Botón Cerrar -->
+    <button class="btn-volver" (click)="cerrarModal()">
+      Cerrar
+    </button>
+
+  </div>
+</div>

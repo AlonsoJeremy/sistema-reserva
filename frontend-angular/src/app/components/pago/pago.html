@@ -1,0 +1,59 @@
+<div class="pago-wrapper">
+
+  <div class="card">
+
+    <div class="columna-izq">
+      <h2 class="titulo">⚽ Confirmar Reserva</h2>
+      <h3 class="cancha">{{ canchaNombre }}</h3>
+
+      <h4 class="subtitulo">🕒 Bloques seleccionados:</h4>
+
+      <ul class="lista-horarios">
+        <li *ngFor="let r of reservas">
+          <span class="hora-icon">⏱</span>
+          <span class="hora-text">
+            {{ r.fecha }} — {{ r.horaInicio }} a {{ r.horaFin }}
+          </span>
+        </li>
+      </ul>
+
+      <div class="precio-box">
+        <div class="precio-row">
+          <span>Precio por hora:</span><strong>S/. {{ precioHora }}</strong>
+        </div>
+        <div class="precio-row">
+          <span>Total horas:</span><strong>{{ totalHoras }}</strong>
+        </div>
+        <div class="precio-row total-row">
+          <span>Total:</span><strong class="total-num">S/. {{ totalPagar }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna derecha -->
+    <div class="columna-der">
+
+      <div class="tiempo-box">
+        <p>⏱ Tiempo restante para pagar:</p>
+        <h2 class="tiempo-num" [class.expirando]="tiempoRestante <= 30">
+          {{ minutosRestantes }}:{{ segundosRestantes < 10 ? '0' : '' }}{{ segundosRestantes }}
+        </h2>
+      </div>
+
+      <h3 class="subtitulo metodo-text">💳 Método de pago</h3>
+
+      <button class="btn pagar-culqi" (click)="pagarConCulqi()" [disabled]="procesando">
+        {{ procesando ? '⏳ Procesando...' : '💳 Pagar con Culqi (Tarjeta o Yape)' }}
+      </button>
+
+      <button class="btn volver" (click)="volverCalendario()">
+        ⬅ Volver al calendario
+      </button>
+
+      <p class="msg">{{ mensaje }}</p>
+
+    </div>
+
+  </div>
+
+</div>

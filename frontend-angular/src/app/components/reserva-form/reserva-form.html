@@ -1,0 +1,192 @@
+<app-header></app-header>
+
+<div class="contenedor-principal">
+  <!-- Sección izquierda: Calendario -->
+  <div class="seccion-calendario">
+    <div class="header-cancha">
+      <div class="info-titulo">
+        <h2>{{ cancha?.nombre }}</h2>
+        <span class="tipo-cancha">{{ cancha?.tipo }}</span>
+      </div>
+      <p class="precio">S/. {{ cancha?.precioHora }}/hora</p>
+    </div>
+
+    <div class="semana-nav">
+      <div class="mes-actual">
+        <h3>{{ obtenerNombreMes() }}</h3>
+      </div>
+      <div class="nav-buttons">
+        <button (click)="cambiarSemana(-1)">⟨ Anterior</button>
+        <button (click)="cambiarSemana(1)">Siguiente ⟩</button>
+      </div>
+    </div>
+
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="th-horario">HORARIO</th>
+          <th *ngFor="let dia of diasSemana">
+            <div class="dia-header">
+              <span class="dia-nombre">{{ dia.nombre }}</span>
+              <span class="dia-fecha">{{ formatearFechaCorta(dia.fecha) }}</span>
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let horario of horarios">
+          <td class="hora">{{ horario }}</td>
+          <td *ngFor="let dia of diasSemana"
+              [class.ocupado]="estaOcupado(dia.fechaStr, horario)"
+              [class.seleccionado]="horarioSeleccionado === horario && fechaSeleccionada === dia.fechaStr"
+              (click)="onCeldaClick(dia.fechaStr, horario)">
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="leyenda">
+      <div><span class="cuadro libre"></span> Disponible</div>
+      <div><span class="cuadro ocupado"></span> Ocupado</div>
+      <div><span class="cuadro seleccionado"></span> Seleccionado</div>
+    </div>
+
+    <div class="contenedor-boton">
+      <button class="confirmar" (click)="confirmarReserva()" [disabled]="cargando || !horarioSeleccionado">
+        {{ horarioSeleccionado ? 'Confirmar reserva' : 'Selecciona un horario' }}
+      </button>
+    </div>
+
+    <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+  </div>
+
+  <!-- Sección derecha: Información de la cancha -->
+  <div class="seccion-info">
+    <div class="info-card">
+      <h3>Información de la cancha</h3>
+      
+      <div class="fotos-cancha">
+        <div class="foto-placeholder">
+          <i class="fa-solid fa-image"></i>
+          <span>Foto 1</span>
+        </div>
+        <div class="foto-placeholder">
+          <i class="fa-solid fa-image"></i>
+          <span>Foto 2</span>
+        </div>
+        <div class="foto-placeholder">
+          <i class="fa-solid fa-image"></i>
+          <span>Foto 3</span>
+        </div>
+      </div>
+
+      <div class="servicios">
+        <h4>Servicios disponibles</h4>
+        <div class="servicio-item">
+          <i class="fa-solid fa-lightbulb"></i>
+          <span>Iluminación artificial</span>
+        </div>
+        <div class="servicio-item">
+          <i class="fa-solid fa-restroom"></i>
+          <span>Baños y vestuarios</span>
+        </div>
+        <div class="servicio-item">
+          <i class="fa-solid fa-square-parking"></i>
+          <span>Estacionamiento gratuito</span>
+        </div>
+        <div class="servicio-item">
+          <i class="fa-solid fa-store"></i>
+          <span>Cafetería</span>
+        </div>
+        <div class="servicio-item">
+          <i class="fa-solid fa-wifi"></i>
+          <span>WiFi gratis</span>
+        </div>
+      </div>
+
+      <div class="ubicacion">
+        <h4>Ubicación</h4>
+        <div class="mapa-container" (click)="abrirMapa()">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.3089234095847!2d-77.05110708516644!3d-12.096320891445932!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c9c0c0c0c0c1%3A0x1234567890abcdef!2sSan%20Isidro%2C%20Lima!5e0!3m2!1ses!2spe!4v1234567890123!5m2!1ses!2spe"
+            width="100%"
+            height="180"
+            style="border:0; border-radius: 8px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="mapa-overlay">
+            <i class="fa-solid fa-expand"></i>
+            <span>Click para ver mapa completo</span>
+          </div>
+        </div>
+        <p class="direccion">Av. Principal 123, San Isidro, Lima</p>
+      </div>
+
+      <div class="contacto-info">
+        <h4>Contacto</h4>
+        <div class="contacto-item">
+          <i class="fa-solid fa-phone"></i>
+          <span>+51 987 654 321</span>
+        </div>
+        <div class="contacto-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>info@soccerplex.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal del mapa ampliado -->
+<div class="modal-mapa" *ngIf="mapaAbierto" (click)="cerrarMapa()">
+  <div class="modal-contenido" (click)="$event.stopPropagation()">
+    <button class="cerrar-modal" (click)="cerrarMapa()">
+      <i class="fa-solid fa-times"></i>
+    </button>
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.3089234095847!2d-77.05110708516644!3d-12.096320891445932!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c9c0c0c0c0c1%3A0x1234567890abcdef!2sSan%20Isidro%2C%20Lima!5e0!3m2!1ses!2spe!4v1234567890123!5m2!1ses!2spe"
+      width="100%"
+      height="100%"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</div>
+
+<!-- Modal de Carga -->
+<div class="modal-overlay" *ngIf="mostrarModalCarga">
+  <div class="modal-loading">
+    <div class="spinner"></div>
+    <h2>Procesando tu reserva</h2>
+    <p>Por favor espera un momento...</p>
+  </div>
+</div>
+
+<!-- Modal de Éxito -->
+<div class="modal-overlay" *ngIf="mostrarModalExito" (click)="cerrarModalExito()">
+  <div class="modal-mensaje modal-exito" (click)="$event.stopPropagation()">
+    <div class="modal-icono">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <h2>¡Reserva Confirmada!</h2>
+    <p>{{ mensajeModal }}</p>
+    <p class="precio-total">Total: S/. {{ cancha?.precioHora }}</p>
+    <button class="btn-modal" (click)="cerrarModalExito()">Aceptar</button>
+  </div>
+</div>
+
+<!-- Modal de Error -->
+<div class="modal-overlay" *ngIf="mostrarModalError" (click)="cerrarModalError()">
+  <div class="modal-mensaje modal-error" (click)="$event.stopPropagation()">
+    <div class="modal-icono">
+      <i class="fa-solid fa-circle-xmark"></i>
+    </div>
+    <h2>Error en la reserva</h2>
+    <p>{{ mensajeModal }}</p>
+    <button class="btn-modal" (click)="cerrarModalError()">Cerrar</button>
+  </div>
+</div>

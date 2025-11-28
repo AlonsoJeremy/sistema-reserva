@@ -1,0 +1,114 @@
+<div class="register-container">
+
+    <div class="register-card">
+
+        <header class="main-header">
+            <div class="logo">
+                <strong>Soccer</strong>Plex
+            </div>
+        </header>
+
+        <div class="form-section">
+
+            <div class="form-header">
+                @if (vista() === 'login') {
+                    <h1>Iniciar Sesión</h1>
+                    <p>Ingresa tus credenciales para continuar.</p>
+                } @else {
+                    <h1>Registrarse</h1>
+                    <p>Crea tu cuenta para empezar a reservar.</p>
+                }
+            </div>
+
+            <div class="view-switcher">
+                <button type="button"
+                        [class.active]="vista() === 'login'"
+                        (click)="vista.set('login')">Iniciar Sesión</button>
+
+                <button type="button"
+                        [class.active]="vista() === 'registro'"
+                        (click)="vista.set('registro')">Registrarse</button>
+            </div>
+
+            <!-- LOGIN -->
+            @if (vista() === 'login') {
+
+                <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="auth-form">
+
+                    <div class="input-group">
+                        <label for="login-usuario">Usuario o Correo</label>
+                        <input id="login-usuario"
+                               name="username"
+                               type="text"
+                               placeholder="usuario o correo"
+                               [(ngModel)]="loginData.username">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="login-pass">Contraseña</label>
+                        <input id="login-pass"
+                               name="password"
+                               type="password"
+                               autocomplete="current-password"
+                               placeholder="••••••••"
+                               [(ngModel)]="loginData.password">
+                    </div>
+
+                    <button type="submit" class="btn-submit">Ingresar</button>
+
+                </form>
+
+            } @else {
+
+                <!-- REGISTRO -->
+                <form (ngSubmit)="onRegister()" class="auth-form">
+
+                    <div class="input-group">
+                        <label>Nombre</label>
+                        <input [(ngModel)]="registroData.nombre" name="nombre">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Usuario</label>
+                        <input [(ngModel)]="registroData.username" name="username">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Correo</label>
+                        <input type="email" [(ngModel)]="registroData.correo" name="correo">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Teléfono</label>
+                        <input [(ngModel)]="registroData.telefono" name="telefono">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Documento</label>
+                        <input [(ngModel)]="registroData.documento" name="documento">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Contraseña</label>
+                        <input type="password" [(ngModel)]="registroData.password" name="password">
+                    </div>
+
+                    <button type="submit" class="btn-submit">Crear Cuenta</button>
+
+                </form>
+            }
+
+        </div>
+    </div>
+
+    @if (notificacion()) {
+        <div class="notification-overlay" (click)="notificacion.set(null)"></div>
+
+        <div class="notification"
+             [class.success]="notificacion()?.tipo === 'exito'"
+             [class.error]="notificacion()?.tipo === 'error'"
+             [class.warning]="notificacion()?.tipo === 'warning'"
+             [innerHTML]="notificacion()?.mensaje">
+        </div>
+    }
+</div>

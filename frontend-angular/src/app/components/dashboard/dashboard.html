@@ -1,0 +1,171 @@
+<app-header></app-header>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOCCERPLEX</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!-- SECCIÓN 1: ESCOGE TU CANCHA (TÍTULO) -->
+  <!-- ============================================ -->
+  <section class="choose-field" id="nuestras-canchas">
+    <div class="container choose">
+      <h2>Escoge tu cancha</h2>
+      <div class="title-underline"></div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECCIÓN 2: CANCHAS DISPONIBLES -->
+  <!-- ============================================ -->
+    <section class="container-fields">
+
+      <div class="field-item" *ngFor="let c of canchas">
+        <div class="field-card dynamic"></div>
+
+        <h3>{{ c.nombre }}</h3>
+        <p>- {{ c.tipo }} -</p>
+
+        <a [routerLink]="['/nueva-reserva', c.id]" class="btn-rent">
+          Reservar la cancha
+        </a>
+      </div>
+
+    </section>
+
+  <!-- ============================================ -->
+  <!-- SECCIÓN 3: QUIÉNES SOMOS (TAMAÑOS REDUCIDOS) -->
+  <!-- ============================================ -->
+  <section class="who-we-are" id="quienes-somos">
+    <div class="container">
+      <div class="who-we-are-title">
+        <h2>¿Quiénes Somos?</h2>
+        <div class="title-underline"></div>
+      </div>
+      <div class="who-we-are-content">
+        <div class="who-we-are-image">
+          <div class="image-wrapper">
+            <img src="assets/quienes-somos.jpg">
+            <div class="image-overlay"></div>
+          </div>
+        </div>
+        <div class="who-we-are-info">
+          <div class="info-badge">
+            <i class="fa-solid fa-trophy"></i>
+            <span>Tu cancha de confianza</span>
+          </div>
+          <h3>El mejor lugar para jugar fútbol</h3>
+          <p class="main-description">
+            En <strong>SOCCERPLEX</strong> somos más que canchas sintéticas, somos el hogar donde los amantes del fútbol encuentran el espacio perfecto para disfrutar de su pasión.
+          </p>
+          <div class="features-list">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-check"></i></div>
+              <div class="feature-text">
+                <h4>Canchas de primera</h4>
+                <p>Césped sintético de última generación</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-check"></i></div>
+              <div class="feature-text">
+                <h4>Iluminación profesional</h4>
+                <p>Juega a cualquier hora del día</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fa-solid fa-check"></i></div>
+              <div class="feature-text">
+                <h4>Vestuarios modernos</h4>
+                <p>Instalaciones limpias y cómodas</p>
+              </div>
+            </div>
+          </div>
+          <div class="stats-container">
+            <div class="stat-item">
+              <div class="stat-number">5+</div>
+              <div class="stat-label">Años</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">1000+</div>
+              <div class="stat-label">Partidos</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">3</div>
+              <div class="stat-label">Canchas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECCIÓN 4: CÓMO RESERVAR -->
+  <!-- ============================================ -->
+  <section class="how-to-reserve" id="como-reservar">
+    <div class="container">
+      <div class="section-title">
+        <h2>¿Cómo Reservar?</h2>
+        <div class="title-underline"></div>
+        <p class="section-subtitle">Reserva tu cancha en 3 simples pasos</p>
+      </div>
+      <div class="steps-container">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <h3>Elige la fecha y hora</h3>
+          <p>Selecciona el día y horario que más te convenga para tu partido</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-icon"><i class="fa-solid fa-futbol"></i></div>
+          <h3>Escoge tu cancha</h3>
+          <p>Tenemos canchas de Fut 6, Fut 7 y Fut 9 para que elijas la ideal</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-icon"><i class="fa-solid fa-credit-card"></i></div>
+          <h3>Confirma tu reserva</h3>
+          <p>Completa el pago y recibe tu confirmación al instante</p>
+        </div>
+      </div>
+      <div class="reserve-cta">
+        <a (click)="scrollToFields()" class="btn-reserve-now">
+          <i class="fa-solid fa-calendar-plus"></i> Reservar Ahora
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECCIÓN 5: MINI BANNER DE CONTACTO -->
+  <!-- ============================================ -->
+  <section class="contact-banner" id="contacto">
+    <div class="contact-overlay"></div>
+    <div class="container">
+      <div class="contact-content">
+        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+        <div class="contact-text">
+          <h2>¿Tienes alguna duda?</h2>
+          <p>Nuestro equipo está listo para ayudarte</p>
+        </div>
+        <div class="contact-info">
+          <a href="tel:987654321" class="contact-btn">
+            <i class="fa-solid fa-phone"></i> 987 654 321
+          </a>
+          <a href="mailto:info@soccerplex.com" class="contact-btn">
+            <i class="fa-solid fa-envelope"></i> info@soccerplex.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

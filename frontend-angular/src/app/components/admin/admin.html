@@ -1,0 +1,270 @@
+<div class="admin-container">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-left">
+      <h2 class="titulo-admin">⚙ Panel de Administración</h2>
+      <p class="subtitulo-admin">Gestiona reservas, usuarios, clientes y canchas</p>
+    </div>
+    <button class="btn-logout" (click)="logout()">⏻ Salir</button>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button [class.activo]="tab === 'reservas'" (click)="cambiarTab('reservas')">📅 Reservas</button>
+    <button [class.activo]="tab === 'usuarios'" (click)="cambiarTab('usuarios')">👤 Usuarios</button>
+    <button [class.activo]="tab === 'clientes'" (click)="cambiarTab('clientes')">🧍‍♂️ Clientes</button>
+    <button [class.activo]="tab === 'canchas'" (click)="cambiarTab('canchas')">⚽ Canchas</button>
+  </div>
+
+  <!-- ================= RESERVAS ================ -->
+  <div *ngIf="tab === 'reservas'" class="panel">
+
+    <div class="panel-header">
+      <div>
+        <h3>📅 Reservas registradas</h3>
+        <p class="panel-desc">Controla el estado de las reservas.</p>
+      </div>
+
+      <div class="panel-actions">
+        <button class="btn-warning" (click)="eliminarPendientes()">⚠ Eliminar PENDIENTES</button>
+        <button class="btn-delete-all" (click)="abrirModalEliminarTodo()">🗑 Eliminar TODAS</button>
+      </div>
+    </div>
+
+    <div class="tabla-wrapper">
+      <table class="tabla-admin">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Horario</th>
+            <th>Cancha</th>
+            <th>Cliente</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let r of reservas">
+            <td>#{{ r.id }}</td>
+            <td>{{ r.fecha }}</td>
+            <td>{{ r.horaInicio }} - {{ r.horaFin }}</td>
+            <td>{{ r.canchaId }}</td>
+            <td>{{ getClienteNombre(r.clienteId) }}</td>
+            <td>
+              <span class="estado-pill" [ngClass]="getEstadoClase(r.estado)">
+                {{ r.estado }}
+              </span>
+            </td>
+            <td class="acciones">
+              <button class="btn-action success" *ngIf="r.estado !== 'CONFIRMADA'" (click)="actualizarEstadoReserva(r.id,'CONFIRMADA')">✔</button>
+              <button class="btn-action warning" *ngIf="r.estado !== 'CANCELADA'" (click)="actualizarEstadoReserva(r.id,'CANCELADA')">✖</button>
+              <button class="btn-action delete" (click)="abrirModalEliminar(r)">🗑</button>
+            </td>
+          </tr>
+
+          <tr *ngIf="reservas.length === 0">
+            <td colspan="7" class="empty-row">No hay reservas registradas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ================= USUARIOS ================ -->
+  <div *ngIf="tab === 'usuarios'" class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>👤 Usuarios</h3>
+        <p class="panel-desc">Usuarios administrativos registrados.</p>
+      </div>
+    </div>
+
+    <div class="tabla-wrapper">
+      <table class="tabla-admin">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Rol</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let u of usuarios">
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.rol }}</td>
+            <td>{{ u.estado }}</td>
+          </tr>
+
+          <tr *ngIf="usuarios.length === 0">
+            <td colspan="4" class="empty-row">No hay usuarios.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ================= CLIENTES ================ -->
+  <div *ngIf="tab === 'clientes'" class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>🧍‍♂️ Clientes</h3>
+        <p class="panel-desc">Clientes registrados en el sistema.</p>
+      </div>
+    </div>
+
+    <div class="tabla-wrapper">
+      <table class="tabla-admin">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Documento</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Username</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let c of clientes">
+            <td>{{ c.id }}</td>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.documento }}</td>
+            <td>{{ c.telefono }}</td>
+            <td>{{ c.correo }}</td>
+            <td>{{ c.username }}</td>
+            <td>{{ c.estado }}</td>
+          </tr>
+
+          <tr *ngIf="clientes.length === 0">
+            <td colspan="7" class="empty-row">No hay clientes.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ================= CANCHAS ================ -->
+  <div *ngIf="tab === 'canchas'" class="panel">
+
+    <div class="panel-header">
+      <div>
+        <h3>⚽ Gestión de Canchas</h3>
+      </div>
+      <button class="btn-agregar" (click)="nuevaCancha()">➕ Nueva Cancha</button>
+    </div>
+
+    <!-- Form Nueva Cancha -->
+    <div *ngIf="creandoCancha" class="form-nueva-cancha">
+      <h4>Nueva Cancha</h4>
+
+      <div class="input-row">
+        <label>Nombre</label>
+        <input type="text" [(ngModel)]="nueva.nombre">
+      </div>
+
+      <div class="input-row">
+        <label>Tipo</label>
+        <input type="text" [(ngModel)]="nueva.tipo">
+      </div>
+
+      <div class="input-row-group">
+        <div>
+          <label>Precio Día</label>
+          <input type="number" [(ngModel)]="nueva.precioDia">
+        </div>
+
+        <div>
+          <label>Precio Noche</label>
+          <input type="number" [(ngModel)]="nueva.precioNoche">
+        </div>
+      </div>
+
+      <div class="input-row">
+        <label>Estado</label>
+        <select [(ngModel)]="nueva.estado">
+          <option value="DISPONIBLE">DISPONIBLE</option>
+          <option value="MANTENIMIENTO">MANTENIMIENTO</option>
+          <option value="OCUPADA">OCUPADA</option>
+        </select>
+      </div>
+
+      <div class="form-buttons">
+        <button class="btn-save" (click)="guardarCancha()">Guardar</button>
+        <button class="btn-cancel" (click)="cancelarNuevaCancha()">Cancelar</button>
+      </div>
+    </div>
+
+    <div class="tabla-wrapper" style="margin-top: 20px;">
+      <table class="tabla-admin">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Precio Día</th>
+            <th>Precio Noche</th>
+            <th>Estado</th>
+            <th>Guardar</th>
+            <th>Eliminar</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let c of canchas">
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.tipo }}</td>
+            <td><input type="number" [(ngModel)]="c.precioDia"></td>
+            <td><input type="number" [(ngModel)]="c.precioNoche"></td>
+            <td>{{ c.estado }}</td>
+
+            <td><button class="btn-save small" (click)="actualizarCancha(c)">💾</button></td>
+            <td><button class="btn-delete" (click)="eliminarCancha(c.id, c.nombre)">🗑</button></td>
+          </tr>
+
+          <tr *ngIf="canchas.length === 0">
+            <td colspan="7" class="empty-row">No hay canchas registradas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOASTS -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- MODAL ELIMINAR UNA RESERVA -->
+<div class="modal-overlay" *ngIf="modalVisible">
+  <div class="modal-content">
+    <h3>¿Eliminar esta reserva?</h3>
+    <p>Reserva <strong>#{{ reservaAEliminar?.id }}</strong></p>
+    <p>Cliente: <strong>{{ getClienteNombre(reservaAEliminar?.clienteId) }}</strong></p>
+    <p class="modal-warning">Esta acción es <strong>irreversible</strong>.</p>
+
+    <div class="modal-buttons">
+      <button class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+      <button class="btn-eliminar" (click)="confirmarEliminacion()">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ELIMINAR TODAS -->
+<div class="modal-overlay" *ngIf="modalEliminarTodo">
+  <div class="modal-content">
+    <h3>¿Eliminar TODAS las reservas?</h3>
+    <p>Esta acción eliminará <strong>todas</strong> las reservas del sistema.</p>
+
+    <div class="modal-buttons">
+      <button class="btn-cancelar" (click)="cerrarModalTodo()">Cancelar</button>
+      <button class="btn-eliminar" (click)="confirmarEliminarTodo()">Eliminar todo</button>
+    </div>
+  </div>
+</div>
